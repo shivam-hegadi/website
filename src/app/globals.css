@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  border-color: theme("colors.line");
+}
+
+html {
+  background: theme("colors.paper");
+}
+
+body {
+  background: theme("colors.paper");
+  color: theme("colors.ink");
+  font-feature-settings: "ss01" 1;
+}
+
+::selection {
+  background: #b5502e33;
+}
+
+/* faint paper texture, kept subtle on purpose */
+.paper-texture {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .paper-texture {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  }
+}
+
+.prose-journal {
+  max-width: 68ch;
+}
+
+.prose-journal h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+  padding-top: 0.6em;
+  border-top: 1px solid theme("colors.line");
+}
+
+.prose-journal h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+}
+
+.prose-journal p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  line-height: 1.75;
+}
+
+.prose-journal ul,
+.prose-journal ol {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-left: 1.4em;
+  line-height: 1.7;
+}
+
+.prose-journal ul {
+  list-style-type: disc;
+}
+
+.prose-journal ol {
+  list-style-type: decimal;
+}
+
+.prose-journal a {
+  color: theme("colors.rust");
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-journal img {
+  border: 1px solid theme("colors.line");
+  border-radius: 2px;
+  margin: 1.5em 0;
+  max-width: 100%;
+}
+
+.prose-journal figure {
+  margin: 1.75em 0;
+}
+
+.prose-journal figcaption {
+  font-family: theme("fontFamily.mono");
+  font-size: 0.8rem;
+  color: theme("colors.inklight");
+  margin-top: 0.5em;
+  text-align: center;
+}
+
+.prose-journal blockquote {
+  border-left: 3px solid theme("colors.rust");
+  padding-left: 1em;
+  margin: 1.5em 0;
+  color: theme("colors.inklight");
+  font-style: italic;
+}
+
+.prose-journal code {
+  font-family: theme("fontFamily.mono");
+  background: theme("colors.line" / 40%);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.88em;
+}
+
+.prose-journal pre {
+  background: #22201a;
+  color: #e9e4d8;
+  padding: 1em 1.1em;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose-journal pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-journal hr {
+  border: none;
+  border-top: 1px dashed theme("colors.line");
+  margin: 2.5em 0;
+}
+
+.prose-journal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.92rem;
+}
+
+.prose-journal th,
+.prose-journal td {
+  border: 1px solid theme("colors.line");
+  padding: 0.5em 0.7em;
+  text-align: left;
+}
+
+.prose-journal th {
+  background: theme("colors.line" / 30%);
+  font-family: theme("fontFamily.mono");
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="250" fill="#f6f3ec"/>
+  <rect x="150" y="170" width="100" height="20" rx="2" fill="none" stroke="#1d1b16" stroke-width="2"/>
+  <circle cx="175" cy="150" r="14" fill="none" stroke="#1d1b16" stroke-width="2"/>
+  <line x1="185" y1="140" x2="230" y2="95" stroke="#a8763e" stroke-width="3"/>
+  <line x1="230" y1="95" x2="245" y2="80" stroke="#b5502e" stroke-width="3"/>
+  <circle cx="215" cy="150" r="8" fill="none" stroke="#1d1b16" stroke-width="1.5"/>
+  <circle cx="235" cy="150" r="8" fill="none" stroke="#1d1b16" stroke-width="1.5"/>
+  <text x="200" y="215" text-anchor="middle" font-family="monospace" font-size="11" fill="#4a463c">soldering iron stand, replace with real photo</text>
+</svg>

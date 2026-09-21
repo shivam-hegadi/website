@@ -1,0 +1,7 @@
+<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="250" fill="#f6f3ec"/>
+  <path d="M160 190 Q158 170 165 168 Q160 150 170 148 Q163 128 175 125 Q168 108 185 108 L215 108 Q228 108 224 122 Q238 126 232 145 Q244 150 236 166 Q246 172 238 190 Z"
+    fill="none" stroke="#b5502e" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="140" y1="195" x2="260" y2="195" stroke="#1d1b16" stroke-width="2"/>
+  <text x="200" y="220" text-anchor="middle" font-family="monospace" font-size="11" fill="#4a463c">failed print, replace with real photo</text>
+</svg>
