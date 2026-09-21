@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Tag from "@/components/Tag";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "About" };
+export const dynamic = "force-dynamic";
 
 const TOPICS = [
   "3D Printing",
@@ -22,7 +25,10 @@ const TOOLBOX = [
   "VS Code / PlatformIO",
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const settings = await getSettings();
+  if (!settings.showAbout) notFound();
+
   return (
     <div className="max-w-2xl">
       <h1 className="text-2xl font-bold mb-6">About</h1>

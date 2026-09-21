@@ -2,16 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllArticles, getArticleBySlug, getProjectBySlug } from "@/lib/content";
+import { getArticleBySlug, getProjectBySlug } from "@/lib/content";
+import { getSettings } from "@/lib/settings";
 import MarkdownContent from "@/components/MarkdownContent";
 import Tag from "@/components/Tag";
 import ArticleCard from "@/components/ArticleCard";
 import ProjectCard from "@/components/ProjectCard";
 import { formatDate } from "@/lib/format";
 
-export function generateStaticParams() {
-  return getAllArticles().map((a) => ({ slug: a.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -19,23 +18,26 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) return {};
   return { title: article.title, description: article.excerpt };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const settings = await getSettings();
+  if (!settings.showBlog) notFound();
+
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
-  const relatedProjects = (article.relatedProjects || [])
-    .map((slug) => getProjectBySlug(slug))
-    .filter((p): p is NonNullable<typeof p> => p !== null);
+  const relatedProjects = (
+    await Promise.all((article.relatedProjects || []).map((slug) => getProjectBySlug(slug)))
+  ).filter((p): p is NonNullable<typeof p> => p !== null);
 
-  const relatedArticles = (article.relatedArticles || [])
-    .map((slug) => getArticleBySlug(slug))
-    .filter((a): a is NonNullable<typeof a> => a !== null);
+  const relatedArticles = (
+    await Promise.all((article.relatedArticles || []).map((slug) => getArticleBySlug(slug)))
+  ).filter((a): a is NonNullable<typeof a> => a !== null);
 
   return (
     <article>

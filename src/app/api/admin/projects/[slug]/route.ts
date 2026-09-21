@@ -1,20 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
-import { deleteProjectFile, getProjectBySlug, writeProjectFile } from "@/lib/content";
+import { deleteProject, getProjectBySlug, saveProject } from "@/lib/content";
 import type { ProjectFrontmatter } from "@/lib/types";
 
 type RouteContext = { params: Promise<{ slug: string }> };
 
 export async function GET(_: NextRequest, { params }: RouteContext) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
   if (!project) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ project });
 }
 
 export async function PUT(request: NextRequest, { params }: RouteContext) {
   const { slug } = await params;
-  const existing = getProjectBySlug(slug);
+  const existing = await getProjectBySlug(slug);
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   const body = await request.json();
@@ -33,15 +32,12 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     components: body.components ?? existing.components,
   };
 
-  writeProjectFile(data, body.content ?? existing.content);
-  revalidatePath("/projects");
-  revalidatePath(`/projects/${slug}`);
+  await saveProject(data, body.content ?? existing.content);
   return NextResponse.json({ ok: true });
 }
 
 export async function DELETE(_: NextRequest, { params }: RouteContext) {
   const { slug } = await params;
-  deleteProjectFile(slug);
-  revalidatePath("/projects");
+  await deleteProject(slug);
   return NextResponse.json({ ok: true });
 }

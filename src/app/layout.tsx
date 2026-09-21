@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getSettings } from "@/lib/settings";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Shivam Hegadi, an engineering journal",
-    template: "%s, Shivam Hegadi",
-  },
-  description:
-    "3D printing, electronics, PCB design, CAD, programming and robotics projects, documented as I build them.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: {
+      default: settings.siteTitle,
+      template: `%s, ${settings.authorName}`,
+    },
+    description: settings.seoDescription,
+    ...(settings.ogImage ? { openGraph: { images: [settings.ogImage] } } : {}),
+    ...(settings.favicon ? { icons: { icon: settings.favicon } } : {}),
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

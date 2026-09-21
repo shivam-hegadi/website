@@ -1,20 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
-import { deleteArticleFile, getArticleBySlug, writeArticleFile } from "@/lib/content";
+import { deleteArticle, getArticleBySlug, saveArticle } from "@/lib/content";
 import type { ArticleFrontmatter } from "@/lib/types";
 
 type RouteContext = { params: Promise<{ slug: string }> };
 
 export async function GET(_: NextRequest, { params }: RouteContext) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ article });
 }
 
 export async function PUT(request: NextRequest, { params }: RouteContext) {
   const { slug } = await params;
-  const existing = getArticleBySlug(slug);
+  const existing = await getArticleBySlug(slug);
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   const body = await request.json();
@@ -30,15 +29,12 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     relatedArticles: body.relatedArticles ?? existing.relatedArticles,
   };
 
-  writeArticleFile(data, body.content ?? existing.content);
-  revalidatePath("/blog");
-  revalidatePath(`/blog/${slug}`);
+  await saveArticle(data, body.content ?? existing.content);
   return NextResponse.json({ ok: true });
 }
 
 export async function DELETE(_: NextRequest, { params }: RouteContext) {
   const { slug } = await params;
-  deleteArticleFile(slug);
-  revalidatePath("/blog");
+  await deleteArticle(slug);
   return NextResponse.json({ ok: true });
 }

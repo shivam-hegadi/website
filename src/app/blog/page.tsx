@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
 import { getAllArticles } from "@/lib/content";
+import { getSettings } from "@/lib/settings";
 import ArticlesBrowser from "@/components/ArticlesBrowser";
 
 export const metadata: Metadata = { title: "Blog" };
+export const dynamic = "force-dynamic";
 
-export default function BlogPage() {
-  const articles = getAllArticles();
+export default async function BlogPage() {
+  const settings = await getSettings();
+  if (!settings.showBlog) {
+    return (
+      <div>
+        <h1 className="text-2xl font-bold mb-2">Blog</h1>
+        <p className="text-inklight max-w-2xl">
+          This page is temporarily unavailable. Check back soon.
+        </p>
+      </div>
+    );
+  }
+
+  const articles = await getAllArticles();
   return (
     <div>
       <h1 className="text-2xl font-bold mb-2">Blog</h1>
