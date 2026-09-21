@@ -10,21 +10,9 @@ export default function HomePage() {
   return (
     <div>
       <section className="mb-16">
-        <p className="font-mono text-xs uppercase tracking-widest text-rust mb-3">
-          hi, I'm Shivam
-        </p>
-        <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-5 max-w-2xl">
-          I build things with 3D printers, PCBs, and whatever code it takes to make them work.
+        <h1 className="font-mono text-xs uppercase tracking-widest text-rust mb-6">
+          3D printing, electronics, CAD
         </h1>
-        <p className="text-inklight leading-relaxed max-w-2xl mb-3">
-          This is where I keep track of what I'm building: 3D printed parts, electronics,
-          PCB layouts, CAD models, robots, and the code that ties it all together. I write
-          up the projects as I go, including the parts that didn't work the first time.
-        </p>
-        <p className="text-inklight leading-relaxed max-w-2xl mb-6">
-          Most of this started because I wanted to make something and couldn't find a
-          straightforward writeup on how. So now I'm making my own.
-        </p>
         <div className="flex gap-3 font-mono text-sm">
           <Link
             href="/projects"

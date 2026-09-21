@@ -67,3 +67,11 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3210/blog   # expect 2
 
 Register the preview with `url = http://127.0.0.1:3210/blog` and that pid.
 To stop it: `kill <pid>` (dev mode rebuilds on request, so no restarts are needed).
+
+### Do not run `npm run build` while the dev server is up
+
+Both write to the same `.next/` directory. A production build during a running dev server
+leaves the browser requesting webpack chunks that no longer exist, and the page dies with
+`Runtime Error: Cannot find module './NNN.js'` — that is a stale-chunk collision, not a code
+bug. Fix by restarting: `kill <pid> && rm -rf .next`, then start dev again as above.
+If you need to typecheck, run the build either before starting dev or after stopping it.

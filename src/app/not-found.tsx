@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="font-mono text-xs text-inklight mb-3">error 404</p>
       <h1 className="text-2xl font-bold mb-3">Nothing here.</h1>
       <p className="text-inklight mb-6">
-        Either this page moved, got deleted, or never existed. Happens.
+        Either this page moved, got deleted, or never existed.
       </p>
       <Link href="/" className="font-mono text-sm text-rust hover:underline">
         back to home

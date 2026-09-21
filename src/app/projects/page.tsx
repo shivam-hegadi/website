@@ -10,8 +10,8 @@ export default function ProjectsPage() {
     <div>
       <h1 className="text-2xl font-bold mb-2">Projects</h1>
       <p className="text-inklight mb-8 max-w-2xl">
-        Everything here is something I actually built or am still building. Status tags tell
-        you if it works, if it's still in progress, or if I gave up on it for now.
+        Everything here is something I built or am still building. Status tags show whether
+        a project is working, in progress, or shelved.
       </p>
       <ProjectsBrowser projects={projects} />
     </div>

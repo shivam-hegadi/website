@@ -37,7 +37,7 @@ function LoginForm() {
     <div className="max-w-sm mx-auto mt-10">
       <h1 className="text-2xl font-bold mb-2">Login</h1>
       <p className="text-inklight text-sm mb-6">
-        This is just for me, to edit projects and articles. Nothing to see here otherwise.
+        Admin access for editing projects and articles.
       </p>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
