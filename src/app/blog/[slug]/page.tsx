@@ -48,9 +48,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <p className="text-inklight leading-relaxed max-w-2xl">{article.excerpt}</p>
       </div>
 
-      <div className="aspect-[16/9] border border-line rounded-sm overflow-hidden relative mb-8 bg-line/20">
-        <Image src={article.cover} alt={article.title} fill className="object-cover" priority />
-      </div>
+      {!article.cover.endsWith(".svg") && (
+        <div className="aspect-[16/9] border border-line rounded-sm overflow-hidden relative mb-8 bg-line/20">
+          <Image src={article.cover} alt={article.title} fill className="object-cover" priority />
+        </div>
+      )}
 
       <MarkdownContent content={article.content} />
 

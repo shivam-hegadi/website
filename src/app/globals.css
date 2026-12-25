@@ -165,3 +165,16 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.5s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

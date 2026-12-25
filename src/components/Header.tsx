@@ -15,7 +15,7 @@ export default function Header() {
         </Link>
         <nav className="flex gap-5">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:underline underline-offset-4">
+            <Link key={link.href} href={link.href} className="relative after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-white motion-safe:after:transition-transform hover:after:scale-x-100">
               {link.label}
             </Link>
           ))}

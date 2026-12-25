@@ -44,6 +44,12 @@ src/
 
 ## Editing content
 
+### In the browser, with Pages CMS
+
+Sign in at https://app.pagescms.org with GitHub, give its app access to this repository, and
+open it. "Blog posts" and "Projects" have a rich text editor and image uploads. Saving
+commits to the branch you have open. The form fields are defined in `.pages.yml`.
+
 ### The easy way, through the admin area
 
 Go to `/login`, enter the admin password, then `/admin`. You can create, edit, and delete

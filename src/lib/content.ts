@@ -34,6 +34,12 @@ function listSlugs(dir: string): string[] {
     .map((f) => f.replace(/\.md$/, ""));
 }
 
+// YAML reads an unquoted 2026-12-24 as a Date object; the site expects a string.
+function isoDate(value: unknown): string {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return typeof value === "string" ? value : "";
+}
+
 export function getAllProjects(): Project[] {
   const slugs = listSlugs(PROJECTS_DIR);
   const projects = slugs
@@ -47,8 +53,23 @@ export function getAllProjects(): Project[] {
 export function getProjectBySlug(slug: string): Project | null {
   const file = readSlugFile(PROJECTS_DIR, slug);
   if (!file) return null;
-  const data = file.data as ProjectFrontmatter;
-  return { ...data, slug: data.slug || slug, content: file.content };
+  const data = file.data as Partial<ProjectFrontmatter>;
+  // Editors may leave optional fields out, so fill them in here.
+  return {
+    ...(data as ProjectFrontmatter),
+    slug,
+    title: data.title || slug,
+    summary: data.summary || "",
+    status: data.status || "in progress",
+    categories: data.categories || [],
+    tags: data.tags || [],
+    dateStarted: isoDate(data.dateStarted),
+    dateUpdated: isoDate(data.dateUpdated || data.dateStarted),
+    cover: data.cover || "/images/placeholder-project.svg",
+    links: (data.links || []).filter((l) => l?.url),
+    files: (data.files || []).filter((f) => f?.url),
+    content: file.content,
+  };
 }
 
 export function getAllArticles(): Article[] {
@@ -62,8 +83,18 @@ export function getAllArticles(): Article[] {
 export function getArticleBySlug(slug: string): Article | null {
   const file = readSlugFile(ARTICLES_DIR, slug);
   if (!file) return null;
-  const data = file.data as ArticleFrontmatter;
-  return { ...data, slug: data.slug || slug, content: file.content };
+  const data = file.data as Partial<ArticleFrontmatter>;
+  return {
+    ...(data as ArticleFrontmatter),
+    slug,
+    title: data.title || slug,
+    date: isoDate(data.date),
+    category: data.category || "Notes",
+    tags: data.tags || [],
+    cover: data.cover || "/images/placeholder-article.svg",
+    excerpt: data.excerpt || "",
+    content: file.content,
+  };
 }
 
 export async function renderMarkdown(markdown: string): Promise<string> {

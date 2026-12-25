@@ -1,0 +1,90 @@
+# Settings for the Pages CMS editor (https://app.pagescms.org)
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    categories: [image]
+  - name: files
+    label: Downloads
+    input: public/files
+    output: /files
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/articles
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        default: 3D Printing
+        options:
+          values: [3D Printing, Electronics, PCB Design, CAD, Programming, Robotics, Notes]
+      - { name: excerpt, label: Short summary, type: text, required: true }
+      - { name: cover, label: Cover image, type: image, options: { media: images } }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: relatedProjects, label: Related project file names, type: string, list: true }
+      - { name: relatedArticles, label: Related post file names, type: string, list: true }
+      - { name: body, label: Post, type: rich-text, options: { media: images } }
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, status, dateUpdated]
+      primary: title
+      sort: [dateUpdated, title]
+      default: { sort: dateUpdated, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Short summary, type: text, required: true }
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: in progress
+        options: { values: [working, in progress, shelved] }
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          values: [3D Printing, Electronics, PCB Design, CAD, Programming, Robotics]
+      - { name: dateStarted, label: Started, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: dateUpdated, label: Last updated, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: cover, label: Cover photo, type: image, options: { media: images } }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: components, label: Parts, type: string, list: true }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: url, type: string }
+      - name: files
+        label: Downloads
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: url, type: string }
+          - { name: note, type: string }
+      - { name: body, label: Write-up, type: rich-text, options: { media: images } }
