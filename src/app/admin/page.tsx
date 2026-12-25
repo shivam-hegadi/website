@@ -1,3 +1,4 @@
+import Container from "@/components/Container";
 import Link from "next/link";
 import { getAllArticles, getAllProjects } from "@/lib/content";
 import LogoutButton from "@/components/LogoutButton";
@@ -11,6 +12,7 @@ export default async function AdminDashboard() {
   const articles = await getAllArticles();
 
   return (
+    <Container wide>
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -22,7 +24,7 @@ export default async function AdminDashboard() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/settings"
-            className="font-mono text-xs border border-line px-3 py-1.5 rounded-sm hover:border-ink transition-colors"
+            className="font-sans text-xs border border-line px-3 py-1.5 rounded-sm hover:border-ink transition-colors"
           >
             settings
           </Link>
@@ -35,7 +37,7 @@ export default async function AdminDashboard() {
           <h2 className="text-lg font-bold">Projects</h2>
           <Link
             href="/admin/projects/new"
-            className="font-mono text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
+            className="font-sans text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
           >
             + new project
           </Link>
@@ -57,7 +59,7 @@ export default async function AdminDashboard() {
           <h2 className="text-lg font-bold">Articles</h2>
           <Link
             href="/admin/articles/new"
-            className="font-mono text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
+            className="font-sans text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
           >
             + new article
           </Link>
@@ -74,5 +76,6 @@ export default async function AdminDashboard() {
         />
       </section>
     </div>
+    </Container>
   );
 }

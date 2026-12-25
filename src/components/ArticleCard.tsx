@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Tag from "./Tag";
 import type { Article } from "@/lib/types";
 import { formatDate } from "@/lib/format";
 
@@ -7,16 +6,14 @@ export default function ArticleCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/blog/${article.slug}`}
-      className="group block py-5 border-b border-line last:border-b-0"
+      className="group flex flex-col sm:flex-row sm:gap-6 py-3 border-b border-line motion-safe:transition-[padding,border-color] hover:border-accent motion-safe:hover:pl-2"
     >
-      <div className="flex items-baseline justify-between gap-4 mb-1.5">
-        <span className="font-mono text-xs text-inklight">{formatDate(article.date)}</span>
-        <Tag>{article.category}</Tag>
-      </div>
-      <h3 className="text-lg font-bold text-ink group-hover:text-rust transition-colors mb-1.5">
+      <time dateTime={article.date} className="shrink-0 sm:w-28 text-inklight tabular-nums">
+        {formatDate(article.date)}
+      </time>
+      <span className="group-hover:text-accent group-hover:underline underline-offset-4">
         {article.title}
-      </h3>
-      <p className="text-sm text-inklight leading-relaxed">{article.excerpt}</p>
+      </span>
     </Link>
   );
 }

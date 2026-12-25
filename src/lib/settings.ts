@@ -19,7 +19,7 @@ export type SiteSettings = {
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  siteTitle: "Shivam Hegadi, an engineering journal",
+  siteTitle: "Shivam Hegadi",
   tagline: "an engineering journal",
   authorName: "Shivam Hegadi",
   bio: "",
@@ -51,7 +51,8 @@ function docToSettings(doc: Record<string, any>): SiteSettings {
   };
 }
 
-export async function getSettings(): Promise<SiteSettings> {
+// Throws on any failure except "not created yet".
+export async function readSettings(): Promise<SiteSettings> {
   try {
     const databases = getDatabases();
     const doc = await databases.getDocument(
@@ -64,6 +65,14 @@ export async function getSettings(): Promise<SiteSettings> {
     if (err instanceof AppwriteException && err.code === 404) {
       return DEFAULT_SETTINGS;
     }
+    throw err;
+  }
+}
+
+export async function getSettings(): Promise<SiteSettings> {
+  try {
+    return await readSettings();
+  } catch (err) {
     // Env vars not configured yet (e.g. first run before Appwrite setup) — fail soft
     // on read so the rest of the site still renders with sane defaults.
     console.error("Failed to load site settings, using defaults:", err);
@@ -72,7 +81,7 @@ export async function getSettings(): Promise<SiteSettings> {
 }
 
 export async function updateSettings(partial: Partial<SiteSettings>): Promise<SiteSettings> {
-  const current = await getSettings();
+  const current = await readSettings();
   const defined = Object.fromEntries(
     Object.entries(partial).filter(([, value]) => value !== undefined)
   );

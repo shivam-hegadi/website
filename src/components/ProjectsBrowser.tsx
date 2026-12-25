@@ -42,17 +42,17 @@ export default function ProjectsBrowser({ projects }: { projects: Project[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search projects by name, tag, part..."
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
         <div className="flex flex-wrap gap-2 items-center">
-          <span className="font-mono text-xs text-inklight mr-1">category:</span>
+          <span className="font-sans text-sm text-inklight mr-1">Category</span>
           {(["All", ...CATEGORIES] as const).map((c) => (
             <button
               key={c}
               onClick={() => setCategory(c)}
-              className={`font-mono text-xs px-2 py-1 border rounded-sm transition-colors ${
+              className={`font-sans text-sm px-2 py-1 border rounded-sm transition-colors ${
                 category === c
-                  ? "border-rust text-rust"
+                  ? "border-accent text-accent"
                   : "border-line text-inklight hover:border-ink"
               }`}
             >
@@ -61,14 +61,14 @@ export default function ProjectsBrowser({ projects }: { projects: Project[] }) {
           ))}
         </div>
         <div className="flex flex-wrap gap-2 items-center">
-          <span className="font-mono text-xs text-inklight mr-1">status:</span>
+          <span className="font-sans text-sm text-inklight mr-1">Status</span>
           {(["All", ...STATUSES] as const).map((s) => (
             <button
               key={s}
               onClick={() => setStatus(s)}
-              className={`font-mono text-xs px-2 py-1 border rounded-sm transition-colors ${
+              className={`font-sans text-sm px-2 py-1 border rounded-sm transition-colors ${
                 status === s
-                  ? "border-rust text-rust"
+                  ? "border-accent text-accent"
                   : "border-line text-inklight hover:border-ink"
               }`}
             >
@@ -79,7 +79,7 @@ export default function ProjectsBrowser({ projects }: { projects: Project[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-sm text-inklight font-mono py-10">
+        <p className="text-sm text-inklight font-sans py-10">
           Nothing matches that. Try a different search or filter.
         </p>
       ) : (

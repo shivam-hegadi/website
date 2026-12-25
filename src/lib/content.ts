@@ -9,6 +9,7 @@ import rehypeStringify from "rehype-stringify";
 import {
   ARTICLES_COLLECTION_ID,
   ID,
+  isAppwriteConfigured,
   PROJECTS_COLLECTION_ID,
   getDatabaseId,
   getDatabases,
@@ -22,6 +23,8 @@ import type {
   ProjectFrontmatter,
   ProjectLink,
 } from "./types";
+
+const PAGE_SIZE = 100;
 
 function toStringArray(value: unknown): string[] {
   if (Array.isArray(value)) return value.map((v) => String(v));
@@ -38,7 +41,7 @@ function projectDocToProject(doc: Record<string, any>): Project {
     tags: toStringArray(doc.tags),
     dateStarted: doc.dateStarted,
     dateUpdated: doc.dateUpdated,
-    cover: doc.cover,
+    cover: doc.cover || "/images/placeholder-project.svg",
     links: doc.linksJson ? (JSON.parse(doc.linksJson) as ProjectLink[]) : [],
     files: doc.filesJson ? (JSON.parse(doc.filesJson) as ProjectFile[]) : [],
     components: toStringArray(doc.components),
@@ -53,26 +56,39 @@ function articleDocToArticle(doc: Record<string, any>): Article {
     date: doc.date,
     category: doc.category,
     tags: toStringArray(doc.tags),
-    cover: doc.cover,
-    excerpt: doc.excerpt,
+    cover: doc.cover || "/images/placeholder-article.svg",
+    excerpt: doc.excerpt || "",
     relatedProjects: toStringArray(doc.relatedProjects),
     relatedArticles: toStringArray(doc.relatedArticles),
     content: doc.content || "",
   };
 }
 
-export async function getAllProjects(): Promise<Project[]> {
+// Appwrite returns results a page at a time, so follow the cursor to the end.
+async function listAll(collectionId: string): Promise<Record<string, any>[]> {
+  if (!isAppwriteConfigured()) return [];
   const databases = getDatabases();
-  const res = await databases.listDocuments(getDatabaseId(), PROJECTS_COLLECTION_ID, [
-    Query.limit(1000),
-  ]);
-  const projects = res.documents.map(projectDocToProject);
+  const all: Record<string, any>[] = [];
+  let cursor = "";
+  for (;;) {
+    const queries = [Query.limit(PAGE_SIZE)];
+    if (cursor) queries.push(Query.cursorAfter(cursor));
+    const res = await databases.listDocuments(getDatabaseId(), collectionId, queries);
+    all.push(...res.documents);
+    if (res.documents.length < PAGE_SIZE) return all;
+    cursor = res.documents[res.documents.length - 1].$id;
+  }
+}
+
+export async function getAllProjects(): Promise<Project[]> {
+  const projects = (await listAll(PROJECTS_COLLECTION_ID)).map(projectDocToProject);
   return projects.sort(
     (a, b) => new Date(b.dateUpdated).getTime() - new Date(a.dateUpdated).getTime()
   );
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  if (!isAppwriteConfigured()) return null;
   const databases = getDatabases();
   const res = await databases.listDocuments(getDatabaseId(), PROJECTS_COLLECTION_ID, [
     Query.equal("slug", slug),
@@ -83,15 +99,12 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
 }
 
 export async function getAllArticles(): Promise<Article[]> {
-  const databases = getDatabases();
-  const res = await databases.listDocuments(getDatabaseId(), ARTICLES_COLLECTION_ID, [
-    Query.limit(1000),
-  ]);
-  const articles = res.documents.map(articleDocToArticle);
+  const articles = (await listAll(ARTICLES_COLLECTION_ID)).map(articleDocToArticle);
   return articles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  if (!isAppwriteConfigured()) return null;
   const databases = getDatabases();
   const res = await databases.listDocuments(getDatabaseId(), ARTICLES_COLLECTION_ID, [
     Query.equal("slug", slug),

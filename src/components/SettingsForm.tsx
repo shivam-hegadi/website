@@ -23,7 +23,6 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
   const router = useRouter();
 
   const [siteTitle, setSiteTitle] = useState(settings.siteTitle);
-  const [tagline, setTagline] = useState(settings.tagline);
   const [authorName, setAuthorName] = useState(settings.authorName);
   const [bio, setBio] = useState(settings.bio);
   const [contactEmail, setContactEmail] = useState(settings.contactEmail);
@@ -46,7 +45,6 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
 
     const payload = {
       siteTitle,
-      tagline,
       authorName,
       bio,
       contactEmail,
@@ -80,55 +78,45 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-xs uppercase tracking-widest text-inklight mb-3">
           Site identity
         </h2>
         <div className="space-y-4">
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">site title</label>
+            <label className="font-sans text-xs text-inklight block mb-1">site title</label>
             <input
               value={siteTitle}
               onChange={(e) => setSiteTitle(e.target.value)}
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             />
           </div>
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">
-              tagline (shown above your name in the header)
-            </label>
-            <input
-              value={tagline}
-              onChange={(e) => setTagline(e.target.value)}
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
-            />
-          </div>
-          <div>
-            <label className="font-mono text-xs text-inklight block mb-1">author name</label>
+            <label className="font-sans text-xs text-inklight block mb-1">author name</label>
             <input
               value={authorName}
               onChange={(e) => setAuthorName(e.target.value)}
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             />
           </div>
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">bio</label>
+            <label className="font-sans text-xs text-inklight block mb-1">bio</label>
             <textarea
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               rows={3}
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             />
           </div>
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">contact email</label>
+            <label className="font-sans text-xs text-inklight block mb-1">contact email</label>
             <input
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             />
           </div>
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">
+            <label className="font-sans text-xs text-inklight block mb-1">
               social links, one per line as: label | url
             </label>
             <textarea
@@ -136,53 +124,53 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
               onChange={(e) => setSocialLinksText(e.target.value)}
               rows={3}
               placeholder="GitHub | https://github.com/..."
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans"
             />
           </div>
         </div>
       </div>
 
       <div>
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-xs uppercase tracking-widest text-inklight mb-3">
           SEO / metadata
         </h2>
         <div className="space-y-4">
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">
+            <label className="font-sans text-xs text-inklight block mb-1">
               default meta description
             </label>
             <textarea
               value={seoDescription}
               onChange={(e) => setSeoDescription(e.target.value)}
               rows={2}
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             />
           </div>
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">
+            <label className="font-sans text-xs text-inklight block mb-1">
               default OG image path
             </label>
             <input
               value={ogImage}
               onChange={(e) => setOgImage(e.target.value)}
               placeholder="/images/og-default.png"
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             />
           </div>
           <div>
-            <label className="font-mono text-xs text-inklight block mb-1">favicon path</label>
+            <label className="font-sans text-xs text-inklight block mb-1">favicon path</label>
             <input
               value={favicon}
               onChange={(e) => setFavicon(e.target.value)}
               placeholder="/favicon.ico"
-              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+              className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             />
           </div>
         </div>
       </div>
 
       <div>
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-xs uppercase tracking-widest text-inklight mb-3">
           Page visibility
         </h2>
         <div className="space-y-2">
@@ -213,14 +201,14 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
 
-      {error && <p className="text-sm text-rust">{error}</p>}
+      {error && <p className="text-sm text-accent">{error}</p>}
       {saved && !error && <p className="text-sm text-inklight">Saved.</p>}
 
       <div className="flex gap-3">
         <button
           type="submit"
           disabled={saving}
-          className="border border-ink px-4 py-2 rounded-sm font-mono text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
+          className="border border-ink px-4 py-2 rounded-sm font-sans text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
         >
           {saving ? "saving..." : "save settings"}
         </button>

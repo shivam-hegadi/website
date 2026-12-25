@@ -5,30 +5,20 @@ export default async function Header() {
   const settings = await getSettings();
 
   const navLinks = [
+    settings.showBlog && { href: "/blog", label: "Writing" },
     settings.showProjects && { href: "/projects", label: "Projects" },
-    settings.showBlog && { href: "/blog", label: "Blog" },
     settings.showAbout && { href: "/about", label: "About" },
-    { href: "/login", label: "Login" },
   ].filter((link): link is { href: string; label: string } => Boolean(link));
 
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto max-w-4xl px-5 py-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-        <Link href="/" className="group">
-          <span className="font-mono text-xs uppercase tracking-widest text-inklight block mb-1">
-            {settings.tagline}
-          </span>
-          <span className="text-xl font-bold text-ink group-hover:text-rust transition-colors">
-            {settings.authorName}
-          </span>
+    <header className="bg-band text-white font-sans">
+      <div className="mx-auto max-w-4xl px-5 py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <Link href="/" className="font-bold">
+          {settings.authorName}
         </Link>
-        <nav className="flex gap-5 font-mono text-sm">
+        <nav className="flex gap-5">
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-inklight hover:text-rust transition-colors"
-            >
+            <Link key={link.href} href={link.href} className="relative after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-white motion-safe:after:transition-transform hover:after:scale-x-100">
               {link.label}
             </Link>
           ))}

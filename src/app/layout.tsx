@@ -4,6 +4,9 @@ import Footer from "@/components/Footer";
 import { getSettings } from "@/lib/settings";
 import "./globals.css";
 
+// Settings change at runtime, so no page is prerendered with old ones.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return {
@@ -20,9 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="paper-texture min-h-screen flex flex-col">
+      <body className="min-h-screen flex flex-col font-serif text-[1.0625rem]">
         <Header />
-        <main className="flex-1 mx-auto w-full max-w-4xl px-5 py-10">{children}</main>
+        <main className="flex-1 w-full pb-4">{children}</main>
         <Footer />
       </body>
     </html>

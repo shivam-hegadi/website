@@ -1,73 +1,61 @@
 import Link from "next/link";
 import { getAllArticles, getAllProjects } from "@/lib/content";
 import { getSettings } from "@/lib/settings";
+import { tryRead } from "@/lib/try-read";
 import ProjectCard from "@/components/ProjectCard";
 import ArticleCard from "@/components/ArticleCard";
-
-export const dynamic = "force-dynamic";
+import Container from "@/components/Container";
+import PrintingVase from "@/components/PrintingVase";
 
 export default async function HomePage() {
   const settings = await getSettings();
-  const projects = settings.showProjects ? (await getAllProjects()).slice(0, 4) : [];
-  const articles = settings.showBlog ? (await getAllArticles()).slice(0, 3) : [];
+  const projects = settings.showProjects ? await tryRead(getAllProjects) : [];
+  const articles = settings.showBlog ? await tryRead(getAllArticles) : [];
 
   return (
     <div>
-      <section className="mb-16">
-        <h1 className="font-mono text-xs uppercase tracking-widest text-rust mb-6">
-          3D printing, electronics, CAD
-        </h1>
-        <div className="flex gap-3 font-mono text-sm">
-          {settings.showProjects && (
-            <Link
-              href="/projects"
-              className="border border-ink px-4 py-2 rounded-sm hover:bg-ink hover:text-paper transition-colors"
-            >
-              See my projects
-            </Link>
-          )}
-          {settings.showBlog && (
-            <Link
-              href="/blog"
-              className="border border-line px-4 py-2 rounded-sm hover:border-ink transition-colors"
-            >
-              Read the blog
-            </Link>
-          )}
+      <section className="bg-band text-white">
+        <div className="mx-auto max-w-4xl px-5 pt-6 pb-10">
+          <h1 className="sr-only">{settings.authorName}</h1>
+          <PrintingVase />
         </div>
       </section>
 
-      {settings.showProjects && (
-        <section className="mb-16">
-          <div className="flex items-baseline justify-between mb-5">
-            <h2 className="text-lg font-bold">Recent projects</h2>
-            <Link href="/projects" className="font-mono text-xs text-rust hover:underline">
-              all projects &rarr;
-            </Link>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-5">
-            {projects.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
-          </div>
-        </section>
-      )}
+      <Container wide>
+        {(projects === null || articles === null) && (
+          <p className="mb-8 text-inklight">Some content is temporarily unavailable.</p>
+        )}
 
-      {settings.showBlog && (
-        <section>
-          <div className="flex items-baseline justify-between mb-2">
-            <h2 className="text-lg font-bold">Latest writing</h2>
-            <Link href="/blog" className="font-mono text-xs text-rust hover:underline">
-              all articles &rarr;
-            </Link>
-          </div>
-          <div>
-            {articles.map((a) => (
+        {projects && projects.length > 0 && (
+          <section className="mb-14 rise">
+            <h2 className="font-sans text-2xl font-bold mb-5">Projects</h2>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {projects.slice(0, 4).map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+            <p className="mt-6">
+              <Link href="/projects" className="text-accent underline underline-offset-4">
+                All projects
+              </Link>
+            </p>
+          </section>
+        )}
+
+        {articles && articles.length > 0 && (
+          <section className="rise [animation-delay:150ms]">
+            <h2 className="font-sans text-2xl font-bold mb-3">Recent writing</h2>
+            {articles.slice(0, 6).map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
-          </div>
-        </section>
-      )}
+            <p className="mt-4">
+              <Link href="/blog" className="text-accent underline underline-offset-4">
+                All writing
+              </Link>
+            </p>
+          </section>
+        )}
+      </Container>
     </div>
   );
 }

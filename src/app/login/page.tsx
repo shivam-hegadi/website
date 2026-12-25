@@ -1,5 +1,7 @@
 "use client";
 
+import Container from "@/components/Container";
+
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -41,7 +43,7 @@ function LoginForm() {
       </p>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label htmlFor="password" className="font-mono text-xs text-inklight block mb-1">
+          <label htmlFor="password" className="font-sans text-xs text-inklight block mb-1">
             admin password
           </label>
           <input
@@ -49,15 +51,15 @@ function LoginForm() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
             autoFocus
           />
         </div>
-        {error && <p className="text-sm text-rust">{error}</p>}
+        {error && <p className="text-sm text-accent">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="w-full border border-ink px-4 py-2 rounded-sm font-mono text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
+          className="w-full border border-ink px-4 py-2 rounded-sm font-sans text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
         >
           {loading ? "checking..." : "log in"}
         </button>
@@ -68,8 +70,10 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
+    <Container>
     <Suspense fallback={null}>
       <LoginForm />
     </Suspense>
+    </Container>
   );
 }

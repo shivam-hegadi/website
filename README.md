@@ -85,11 +85,6 @@ Electronics and components, Build process, Problems and failed attempts, What ch
 versions, Final result. You don't have to keep this exact structure, it's just what the sample
 content follows.
 
-For project pages, structure the body with `##` headings, the sample projects use this order:
-What I was trying to make, Design process, Electronics and components, Build process,
-Problems and failed attempts, What changed between versions, Final result. You don't have to
-keep this exact structure, it's just what the sample content follows.
-
 For images inside article or project body content, use standard markdown `![alt](path)`, or
 for a captioned image use plain HTML directly in the markdown, which is supported:
 
@@ -115,9 +110,9 @@ projects.
 
 ## Changing the look
 
-Colors and fonts are defined in `tailwind.config.ts` (the `paper`, `ink`, `rust`, `copper`,
-`pine` palette) and `src/app/globals.css` (the `prose-journal` styles used for rendered
-markdown content). Nothing here uses a component library, so any class name is a plain
+Colors are CSS variables at the top of `src/app/globals.css`, with a dark-mode set below
+them. Fonts are in `tailwind.config.ts`. The `prose-journal` styles in `globals.css` cover
+rendered markdown content. Nothing here uses a component library, so any class name is a plain
 Tailwind utility class you can change directly in the component files.
 
 ## Deploying

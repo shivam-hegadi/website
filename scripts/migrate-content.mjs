@@ -49,6 +49,23 @@ function readSlugFiles(dir) {
     });
 }
 
+const failures = [];
+
+function reportFailure(kind, slug, err) {
+  if (err.code === 409) {
+    console.log(`  already exists, skipped ${kind}: ${slug}`);
+    return;
+  }
+  failures.push(`${kind} ${slug}`);
+  console.error(`  failed ${kind} ${slug}:`, err.message);
+}
+
+// YAML reads an unquoted 2026-12-24 as a Date object.
+function isoDate(value) {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return value || "";
+}
+
 async function migrateProjects() {
   const files = readSlugFiles(PROJECTS_DIR);
   console.log(`Migrating ${files.length} project(s)...`);
@@ -60,8 +77,8 @@ async function migrateProjects() {
       status: data.status || "in progress",
       categories: data.categories || [],
       tags: data.tags || [],
-      dateStarted: data.dateStarted || "",
-      dateUpdated: data.dateUpdated || "",
+      dateStarted: isoDate(data.dateStarted),
+      dateUpdated: isoDate(data.dateUpdated),
       cover: data.cover || "",
       linksJson: JSON.stringify(data.links || []),
       filesJson: JSON.stringify(data.files || []),
@@ -72,7 +89,7 @@ async function migrateProjects() {
       await databases.createDocument(databaseId, "projects", ID.unique(), payload);
       console.log(`  created project: ${slug}`);
     } catch (err) {
-      console.error(`  failed project ${slug}:`, err.message);
+      reportFailure("project", slug, err);
     }
   }
 }
@@ -84,7 +101,7 @@ async function migrateArticles() {
     const payload = {
       title: data.title || "Untitled article",
       slug: data.slug || slug,
-      date: data.date || "",
+      date: isoDate(data.date),
       category: data.category || "Notes",
       tags: data.tags || [],
       cover: data.cover || "",
@@ -97,7 +114,7 @@ async function migrateArticles() {
       await databases.createDocument(databaseId, "articles", ID.unique(), payload);
       console.log(`  created article: ${slug}`);
     } catch (err) {
-      console.error(`  failed article ${slug}:`, err.message);
+      reportFailure("article", slug, err);
     }
   }
 }
@@ -109,7 +126,7 @@ async function ensureDefaultSettings() {
   } catch (err) {
     if (err.code !== 404) throw err;
     await databases.createDocument(databaseId, "settings", "site", {
-      siteTitle: "Shivam Hegadi, an engineering journal",
+      siteTitle: "Shivam Hegadi",
       tagline: "an engineering journal",
       authorName: "Shivam Hegadi",
       bio: "",
@@ -131,6 +148,11 @@ async function main() {
   await migrateProjects();
   await migrateArticles();
   await ensureDefaultSettings();
+  if (failures.length > 0) {
+    console.error(`\n${failures.length} item(s) did not migrate: ${failures.join(", ")}`);
+    process.exitCode = 1;
+    return;
+  }
   console.log("\nDone.");
 }
 

@@ -13,6 +13,13 @@ function requireEnv(name: string): string {
 
 let databases: Databases | null = null;
 
+// False before setup, so public pages can show empty lists instead of crashing.
+export function isAppwriteConfigured(): boolean {
+  return ["APPWRITE_ENDPOINT", "APPWRITE_PROJECT_ID", "APPWRITE_API_KEY", "APPWRITE_DATABASE_ID"].every(
+    (name) => Boolean(process.env[name])
+  );
+}
+
 export function getDatabases(): Databases {
   if (databases) return databases;
   const client = new Client()

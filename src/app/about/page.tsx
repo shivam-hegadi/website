@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Tag from "@/components/Tag";
+import Container from "@/components/Container";
 import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "About" };
-export const dynamic = "force-dynamic";
 
 const TOPICS = [
   "3D Printing",
@@ -28,51 +27,56 @@ const TOOLBOX = [
 export default async function AboutPage() {
   const settings = await getSettings();
   if (!settings.showAbout) notFound();
+  const links = settings.socialLinks.length
+    ? settings.socialLinks
+    : [{ label: "GitHub", url: "https://github.com/shivam-hegadi" }];
 
   return (
-    <div className="max-w-2xl">
-      <h1 className="text-2xl font-bold mb-6">About</h1>
+    <Container>
+      <h1 className="font-sans text-3xl font-bold mb-6">About</h1>
+
+      {settings.bio && <p className="mb-10 whitespace-pre-line">{settings.bio}</p>}
 
       <div className="mb-10">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-sm font-bold mb-3">
           What I work on
         </h2>
-        <div className="flex flex-wrap gap-2">
-          {TOPICS.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
+        <p>{TOPICS.join(", ")}</p>
       </div>
 
       <div className="mb-10">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-sm font-bold mb-3">
           Usual toolbox
         </h2>
-        <ul className="space-y-1 text-inklight text-sm">
+        <ul className="list-disc pl-5 space-y-1">
           {TOOLBOX.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="text-rust">-</span>
-              {item}
-            </li>
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </div>
 
       <div>
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-sm font-bold mb-3">
           Contact
         </h2>
-        <p className="text-inklight text-sm">
-          Questions, corrections, or build notes are welcome at{" "}
-          <a
-            href="https://github.com/shivamhegadi"
-            className="text-rust hover:underline"
-          >
-            github.com/shivamhegadi
-          </a>
-          .
-        </p>
+        <p>Questions, corrections, or build notes are welcome.</p>
+        <ul className="mt-2 space-y-1">
+          {settings.contactEmail && (
+            <li>
+              <a href={`mailto:${settings.contactEmail}`} className="text-accent hover:underline">
+                {settings.contactEmail}
+              </a>
+            </li>
+          )}
+          {links.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} className="text-accent hover:underline">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </Container>
   );
 }
