@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Shivam Hegadi, an engineering journal",
+    default: "Shivam Hegadi",
     template: "%s, Shivam Hegadi",
   },
   description:
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="paper-texture min-h-screen flex flex-col">
+      <body className="min-h-screen flex flex-col font-serif text-[1.0625rem]">
         <Header />
-        <main className="flex-1 mx-auto w-full max-w-4xl px-5 py-10">{children}</main>
+        <main className="flex-1 w-full pb-4">{children}</main>
         <Footer />
       </body>
     </html>

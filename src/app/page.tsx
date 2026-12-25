@@ -2,60 +2,49 @@ import Link from "next/link";
 import { getAllArticles, getAllProjects } from "@/lib/content";
 import ProjectCard from "@/components/ProjectCard";
 import ArticleCard from "@/components/ArticleCard";
+import Container from "@/components/Container";
 
 export default function HomePage() {
   const projects = getAllProjects().slice(0, 4);
-  const articles = getAllArticles().slice(0, 3);
+  const articles = getAllArticles().slice(0, 6);
 
   return (
     <div>
-      <section className="mb-16">
-        <h1 className="font-mono text-xs uppercase tracking-widest text-rust mb-6">
-          3D printing, electronics, CAD
-        </h1>
-        <div className="flex gap-3 font-mono text-sm">
-          <Link
-            href="/projects"
-            className="border border-ink px-4 py-2 rounded-sm hover:bg-ink hover:text-paper transition-colors"
-          >
-            See my projects
-          </Link>
-          <Link
-            href="/blog"
-            className="border border-line px-4 py-2 rounded-sm hover:border-ink transition-colors"
-          >
-            Read the blog
-          </Link>
+      <section className="bg-band text-white">
+        <div className="mx-auto max-w-4xl px-5 pt-10 pb-14">
+          <h1 className="font-sans text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08] max-w-[16ch]">
+            Things I printed, soldered, and sometimes broke.
+          </h1>
         </div>
       </section>
 
-      <section className="mb-16">
-        <div className="flex items-baseline justify-between mb-5">
-          <h2 className="text-lg font-bold">Recent projects</h2>
-          <Link href="/projects" className="font-mono text-xs text-rust hover:underline">
-            all projects &rarr;
-          </Link>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-5">
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <div className="flex items-baseline justify-between mb-2">
-          <h2 className="text-lg font-bold">Latest writing</h2>
-          <Link href="/blog" className="font-mono text-xs text-rust hover:underline">
-            all articles &rarr;
-          </Link>
-        </div>
-        <div>
+      <Container wide>
+        <section className="mb-14">
+          <h2 className="font-sans text-2xl font-bold mb-3">Recent writing</h2>
           {articles.map((a) => (
             <ArticleCard key={a.slug} article={a} />
           ))}
-        </div>
-      </section>
+          <p className="mt-4">
+            <Link href="/blog" className="text-accent underline underline-offset-4">
+              All writing
+            </Link>
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-sans text-2xl font-bold mb-5">Projects</h2>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {projects.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+          <p className="mt-6">
+            <Link href="/projects" className="text-accent underline underline-offset-4">
+              All projects
+            </Link>
+          </p>
+        </section>
+      </Container>
     </div>
   );
 }

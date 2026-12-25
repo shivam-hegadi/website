@@ -2,34 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --paper: 255 255 255;
+  --ink: 24 24 24;
+  --inklight: 100 100 100;
+  --line: 226 226 226;
+  --accent: 36 64 216;
+  --band: 36 64 216;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: 20 20 20;
+    --ink: 230 230 230;
+    --inklight: 155 155 155;
+    --line: 48 48 48;
+    --accent: 138 170 255;
+    --band: 30 50 160;
+  }
+}
+
 * {
   border-color: theme("colors.line");
 }
 
 html {
   background: theme("colors.paper");
+  color-scheme: light dark;
 }
 
 body {
   background: theme("colors.paper");
   color: theme("colors.ink");
-  font-feature-settings: "ss01" 1;
 }
 
 ::selection {
-  background: #b5502e33;
-}
-
-/* faint paper texture, kept subtle on purpose */
-.paper-texture {
-  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.035) 1px, transparent 0);
-  background-size: 22px 22px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .paper-texture {
-    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.035) 1px, transparent 0);
-  }
+  background: theme("colors.accent" / 25%);
 }
 
 .prose-journal {
@@ -41,8 +49,6 @@ body {
   font-weight: 700;
   margin-top: 2.2em;
   margin-bottom: 0.6em;
-  padding-top: 0.6em;
-  border-top: 1px solid theme("colors.line");
 }
 
 .prose-journal h3 {
@@ -75,7 +81,7 @@ body {
 }
 
 .prose-journal a {
-  color: theme("colors.rust");
+  color: theme("colors.accent");
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -100,7 +106,7 @@ body {
 }
 
 .prose-journal blockquote {
-  border-left: 3px solid theme("colors.rust");
+  border-left: 3px solid theme("colors.accent");
   padding-left: 1em;
   margin: 1.5em 0;
   color: theme("colors.inklight");
@@ -116,8 +122,8 @@ body {
 }
 
 .prose-journal pre {
-  background: #22201a;
-  color: #e9e4d8;
+  background: #1f2126;
+  color: #e8e8e8;
   padding: 1em 1.1em;
   border-radius: 4px;
   overflow-x: auto;
