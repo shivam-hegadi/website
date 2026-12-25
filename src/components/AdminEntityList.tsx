@@ -59,7 +59,7 @@ export default function AdminEntityList({
             <button
               onClick={() => handleDelete(item.slug)}
               disabled={pending === item.slug}
-              className="border border-line px-2 py-1 rounded-sm hover:border-rust hover:text-rust transition-colors disabled:opacity-50"
+              className="border border-line px-2 py-1 rounded-sm hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
             >
               {pending === item.slug ? "deleting..." : "delete"}
             </button>

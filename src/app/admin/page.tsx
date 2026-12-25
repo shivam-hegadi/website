@@ -1,3 +1,4 @@
+import Container from "@/components/Container";
 import Link from "next/link";
 import { getAllArticles, getAllProjects } from "@/lib/content";
 import LogoutButton from "@/components/LogoutButton";
@@ -9,6 +10,7 @@ export default function AdminDashboard() {
   const articles = getAllArticles();
 
   return (
+    <Container wide>
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
@@ -64,5 +66,6 @@ export default function AdminDashboard() {
         />
       </section>
     </div>
+    </Container>
   );
 }

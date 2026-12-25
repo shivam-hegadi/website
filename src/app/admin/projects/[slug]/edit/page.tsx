@@ -1,3 +1,4 @@
+import Container from "@/components/Container";
 import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/lib/content";
 import ProjectForm from "@/components/ProjectForm";
@@ -12,9 +13,11 @@ export default async function EditProjectPage({
   if (!project) notFound();
 
   return (
+    <Container wide>
     <div className="max-w-2xl">
       <h1 className="text-2xl font-bold mb-6">Edit project</h1>
       <ProjectForm project={project} />
     </div>
+    </Container>
   );
 }

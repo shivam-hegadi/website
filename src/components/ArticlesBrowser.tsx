@@ -34,17 +34,18 @@ export default function ArticlesBrowser({ articles }: { articles: Article[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search articles..."
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
+        {categories.length > 2 && (
         <div className="flex flex-wrap gap-2 items-center">
-          <span className="font-mono text-xs text-inklight mr-1">category:</span>
+          <span className="font-sans text-sm text-inklight mr-1">Category</span>
           {categories.map((c) => (
             <button
               key={c}
               onClick={() => setCategory(c)}
-              className={`font-mono text-xs px-2 py-1 border rounded-sm transition-colors ${
+              className={`font-sans text-sm px-2 py-1 border rounded-sm transition-colors ${
                 category === c
-                  ? "border-rust text-rust"
+                  ? "border-accent text-accent"
                   : "border-line text-inklight hover:border-ink"
               }`}
             >
@@ -52,10 +53,11 @@ export default function ArticlesBrowser({ articles }: { articles: Article[] }) {
             </button>
           ))}
         </div>
+        )}
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-sm text-inklight font-mono py-10">
+        <p className="text-sm text-inklight font-sans py-10">
           Nothing matches that. Try a different search or filter.
         </p>
       ) : (

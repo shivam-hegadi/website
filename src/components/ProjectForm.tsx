@@ -140,7 +140,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
           required
         />
       </div>
@@ -154,7 +154,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           onChange={(e) => setSlug(e.target.value)}
           disabled={isEdit}
           placeholder="leave blank to generate from title"
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust disabled:opacity-60"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent disabled:opacity-60"
         />
       </div>
 
@@ -164,7 +164,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           value={summary}
           onChange={(e) => setSummary(e.target.value)}
           rows={2}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
       </div>
 
@@ -174,7 +174,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
           >
             {STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -189,7 +189,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
             type="date"
             value={dateStarted}
             onChange={(e) => setDateStarted(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
           />
         </div>
         <div>
@@ -198,7 +198,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
             type="date"
             value={dateUpdated}
             onChange={(e) => setDateUpdated(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
           />
         </div>
       </div>
@@ -213,7 +213,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
               onClick={() => toggleCategory(c)}
               className={`font-mono text-xs px-2 py-1 border rounded-sm transition-colors ${
                 categories.includes(c)
-                  ? "border-rust text-rust"
+                  ? "border-accent text-accent"
                   : "border-line text-inklight hover:border-ink"
               }`}
             >
@@ -230,7 +230,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
         <input
           value={tags}
           onChange={(e) => setTags(e.target.value)}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
       </div>
 
@@ -241,7 +241,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
         <input
           value={cover}
           onChange={(e) => setCover(e.target.value)}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
       </div>
 
@@ -253,7 +253,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           value={components}
           onChange={(e) => setComponents(e.target.value)}
           rows={4}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
         />
       </div>
 
@@ -266,7 +266,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           onChange={(e) => setLinksText(e.target.value)}
           rows={3}
           placeholder="GitHub | https://github.com/..."
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
         />
       </div>
 
@@ -279,7 +279,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           onChange={(e) => setFilesText(e.target.value)}
           rows={3}
           placeholder="Enclosure STL | /files/enclosure.stl | fits M3 heat-set inserts"
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
         />
       </div>
 
@@ -291,11 +291,11 @@ export default function ProjectForm({ project }: { project?: Project }) {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={20}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono leading-relaxed"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono leading-relaxed"
         />
       </div>
 
-      {error && <p className="text-sm text-rust">{error}</p>}
+      {error && <p className="text-sm text-accent">{error}</p>}
 
       <div className="flex gap-3">
         <button

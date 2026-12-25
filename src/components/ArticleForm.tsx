@@ -83,7 +83,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
           required
         />
       </div>
@@ -97,7 +97,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
           onChange={(e) => setSlug(e.target.value)}
           disabled={isEdit}
           placeholder="leave blank to generate from title"
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust disabled:opacity-60"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent disabled:opacity-60"
         />
       </div>
 
@@ -108,7 +108,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
           />
         </div>
         <div>
@@ -116,7 +116,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as ProjectCategory | "Notes")}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -133,7 +133,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
           value={excerpt}
           onChange={(e) => setExcerpt(e.target.value)}
           rows={2}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
       </div>
 
@@ -144,7 +144,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
         <input
           value={tags}
           onChange={(e) => setTags(e.target.value)}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
       </div>
 
@@ -155,7 +155,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
         <input
           value={cover}
           onChange={(e) => setCover(e.target.value)}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent"
         />
       </div>
 
@@ -167,7 +167,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
           <input
             value={relatedProjects}
             onChange={(e) => setRelatedProjects(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
           />
         </div>
         <div>
@@ -177,7 +177,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
           <input
             value={relatedArticles}
             onChange={(e) => setRelatedArticles(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
           />
         </div>
       </div>
@@ -190,11 +190,11 @@ export default function ArticleForm({ article }: { article?: Article }) {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={22}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-rust font-mono leading-relaxed"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono leading-relaxed"
         />
       </div>
 
-      {error && <p className="text-sm text-rust">{error}</p>}
+      {error && <p className="text-sm text-accent">{error}</p>}
 
       <div className="flex gap-3">
         <button

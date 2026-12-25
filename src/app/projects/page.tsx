@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Container from "@/components/Container";
 import { getAllProjects } from "@/lib/content";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 
@@ -7,13 +8,13 @@ export const metadata: Metadata = { title: "Projects" };
 export default function ProjectsPage() {
   const projects = getAllProjects();
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-2">Projects</h1>
+    <Container>
+      <h1 className="font-sans text-3xl font-bold mb-2">Projects</h1>
       <p className="text-inklight mb-8 max-w-2xl">
-        Everything here is something I built or am still building. Status tags show whether
-        a project is working, in progress, or shelved.
+        Everything here is something I built or am still building. Each one says whether it is
+        working, in progress, or shelved.
       </p>
       <ProjectsBrowser projects={projects} />
-    </div>
+    </Container>
   );
 }

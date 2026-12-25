@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Container from "@/components/Container";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllArticles, getArticleBySlug, getProjectBySlug } from "@/lib/content";
 import MarkdownContent from "@/components/MarkdownContent";
-import Tag from "@/components/Tag";
 import ArticleCard from "@/components/ArticleCard";
 import ProjectCard from "@/components/ProjectCard";
 import { formatDate } from "@/lib/format";
@@ -38,13 +38,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     .filter((a): a is NonNullable<typeof a> => a !== null);
 
   return (
+    <Container>
     <article>
       <div className="mb-6">
         <div className="flex flex-wrap items-center gap-2 mb-3">
-          <Tag>{article.category}</Tag>
-          <span className="font-mono text-xs text-inklight">{formatDate(article.date)}</span>
+          <span className="text-sm text-inklight">{formatDate(article.date)}</span>
         </div>
-        <h1 className="text-3xl font-bold mb-3 leading-tight">{article.title}</h1>
+        <h1 className="font-sans text-3xl font-bold mb-3 leading-tight">{article.title}</h1>
         <p className="text-inklight leading-relaxed max-w-2xl">{article.excerpt}</p>
       </div>
 
@@ -54,17 +54,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <MarkdownContent content={article.content} />
 
-      {article.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mt-10 pt-6 border-t border-line">
-          {article.tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
-      )}
-
       {relatedProjects.length > 0 && (
         <div className="mt-10 pt-6 border-t border-line">
-          <h2 className="text-lg font-bold mb-4">Related projects</h2>
+          <h2 className="font-sans text-lg font-bold mb-4">Related projects</h2>
           <div className="grid sm:grid-cols-2 gap-5">
             {relatedProjects.map((p) => (
               <ProjectCard key={p.slug} project={p} />
@@ -75,7 +67,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       {relatedArticles.length > 0 && (
         <div className="mt-10 pt-6 border-t border-line">
-          <h2 className="text-lg font-bold mb-2">Related articles</h2>
+          <h2 className="font-sans text-lg font-bold mb-2">Related articles</h2>
           <div>
             {relatedArticles.map((a) => (
               <ArticleCard key={a.slug} article={a} />
@@ -85,10 +77,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       )}
 
       <div className="mt-10">
-        <Link href="/blog" className="font-mono text-sm text-rust hover:underline">
-          &larr; back to all articles
+        <Link href="/blog" className="text-accent hover:underline">
+          &larr; All writing
         </Link>
       </div>
     </article>
+    </Container>
   );
 }

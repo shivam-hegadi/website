@@ -5,32 +5,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#f6f3ec",
-        ink: "#1d1b16",
-        inklight: "#4a463c",
-        line: "#dcd6c6",
-        rust: "#b5502e",
-        copper: "#a8763e",
-        pine: "#3f5744",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        inklight: "rgb(var(--inklight) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        band: "rgb(var(--band) / <alpha-value>)",
       },
       fontFamily: {
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Arial",
-          "sans-serif",
-        ],
-        mono: [
-          "ui-monospace",
-          "SFMono-Regular",
-          "Menlo",
-          "Consolas",
-          "Liberation Mono",
-          "monospace",
-        ],
+        sans: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Arial", "sans-serif"],
+        serif: ["Charter", "Bitstream Charter", "Georgia", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       maxWidth: {
         prose: "68ch",

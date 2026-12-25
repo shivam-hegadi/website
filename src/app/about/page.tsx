@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Tag from "@/components/Tag";
+import Container from "@/components/Container";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -24,49 +24,42 @@ const TOOLBOX = [
 
 export default function AboutPage() {
   return (
-    <div className="max-w-2xl">
-      <h1 className="text-2xl font-bold mb-6">About</h1>
+    <Container>
+      <h1 className="font-sans text-3xl font-bold mb-6">About</h1>
 
       <div className="mb-10">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-sm font-bold mb-3">
           What I work on
         </h2>
-        <div className="flex flex-wrap gap-2">
-          {TOPICS.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
+        <p>{TOPICS.join(", ")}</p>
       </div>
 
       <div className="mb-10">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-sm font-bold mb-3">
           Usual toolbox
         </h2>
-        <ul className="space-y-1 text-inklight text-sm">
+        <ul className="list-disc pl-5 space-y-1">
           {TOOLBOX.map((item) => (
-            <li key={item} className="flex gap-2">
-              <span className="text-rust">-</span>
-              {item}
-            </li>
+            <li key={item}>{item}</li>
           ))}
         </ul>
       </div>
 
       <div>
-        <h2 className="font-mono text-xs uppercase tracking-widest text-inklight mb-3">
+        <h2 className="font-sans text-sm font-bold mb-3">
           Contact
         </h2>
-        <p className="text-inklight text-sm">
+        <p>
           Questions, corrections, or build notes are welcome at{" "}
           <a
-            href="https://github.com/shivamhegadi"
-            className="text-rust hover:underline"
+            href="https://github.com/shivam-hegadi"
+            className="text-accent hover:underline"
           >
-            github.com/shivamhegadi
+            github.com/shivam-hegadi
           </a>
           .
         </p>
       </div>
-    </div>
+    </Container>
   );
 }

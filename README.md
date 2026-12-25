@@ -91,9 +91,9 @@ placeholder line drawings, swap them for real photos of your projects.
 
 ## Changing the look
 
-Colors and fonts are defined in `tailwind.config.ts` (the `paper`, `ink`, `rust`, `copper`,
-`pine` palette) and `src/app/globals.css` (the `prose-journal` styles used for rendered
-markdown content). Nothing here uses a component library, so any class name is a plain
+Colors are CSS variables at the top of `src/app/globals.css`, with a dark-mode set below
+them. Fonts are in `tailwind.config.ts`. The `prose-journal` styles in `globals.css` cover
+rendered markdown content. Nothing here uses a component library, so any class name is a plain
 Tailwind utility class you can change directly in the component files.
 
 ## Deploying
