@@ -2,41 +2,65 @@
 
 Personal site for documenting 3D printing, electronics, PCB design, CAD, programming, and
 robotics projects. Built with Next.js (App Router), TypeScript, and Tailwind CSS. Content
-lives as markdown files, not a database, so it's easy to edit by hand or through the admin
-area.
+(projects, articles, and site settings) lives in an Appwrite database, edited through the
+admin area.
 
 ## Running it locally
 
 ```bash
 npm install
 cp .env.example .env.local
+```
+
+Then fill in the four `APPWRITE_*` variables in `.env.local`:
+
+1. In the Appwrite console, open your project's Settings -> API Keys and create a key with
+   `databases.read` and `databases.write` scopes.
+2. Copy that key, the project's endpoint, and its project ID into `.env.local` as
+   `APPWRITE_API_KEY`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`. Pick any id for
+   `APPWRITE_DATABASE_ID` (e.g. `main`).
+3. Run the one-time setup and migration scripts:
+
+```bash
+npm run setup-appwrite    # creates the database, collections, attributes, indexes
+npm run migrate-content   # imports content/*.md into Appwrite (only needed once)
 npm run dev
 ```
 
-Then open http://localhost:3000. Edit `.env.local` and change `ADMIN_PASSWORD` before you
-use the admin area for anything real, the default is a placeholder.
+Then open http://localhost:3000. Also change `ADMIN_PASSWORD` in `.env.local` before you use
+the admin area for anything real, the default is a placeholder.
+
+**Deploying to Appwrite Sites (or any other host):** set the same `APPWRITE_*` env vars (plus
+`ADMIN_PASSWORD`/`ADMIN_SESSION_SECRET`) in that platform's environment variables — `.env.local`
+is never deployed. Content is read from Appwrite at request time, so admin edits show up
+immediately without a rebuild.
 
 ## Project structure
 
 ```
 content/
-  projects/*.md      one markdown file per project, frontmatter + body
-  articles/*.md       one markdown file per article, frontmatter + body
+  projects/*.md      sample markdown, only used by scripts/migrate-content.mjs
+  articles/*.md       sample markdown, only used by scripts/migrate-content.mjs
 public/images/        cover images (SVG placeholders included, swap for real photos)
+scripts/
+  setup-appwrite.mjs    creates the Appwrite database/collections/attributes (one-time)
+  migrate-content.mjs   imports content/*.md into Appwrite (one-time)
 src/
   app/                 pages (App Router)
     projects/          projects listing + [slug] detail page
     blog/               articles listing + [slug] detail page
     about/
     login/
-    admin/               admin dashboard, new/edit forms for projects and articles
+    admin/               dashboard, new/edit forms, settings page
     api/
       auth/               login/logout, sets a signed cookie
-      admin/               CRUD routes that read/write the markdown files in content/
+      admin/               CRUD routes backed by the Appwrite database
   components/           shared UI: cards, tags, status badges, filter bars, forms
   lib/
     types.ts             shared TypeScript types for projects and articles
-    content.ts            reads/writes/parses markdown + frontmatter, renders markdown to HTML
+    content.ts            Appwrite-backed reads/writes for projects and articles
+    settings.ts            Appwrite-backed site settings (identity, SEO, page visibility)
+    appwrite.ts             server-side Appwrite client
     auth.ts                password check + signed session cookie
     format.ts              date formatting helper
   middleware.ts          protects /admin pages and /api/admin routes
@@ -44,28 +68,22 @@ src/
 
 ## Editing content
 
-### The easy way, through the admin area
-
 Go to `/login`, enter the admin password, then `/admin`. You can create, edit, and delete
-projects and articles from there. Saving writes directly to the matching `.md` file in
-`content/projects` or `content/articles`.
+projects and articles from there, and manage site identity, SEO, and page visibility from
+`/admin/settings`. Saving writes to the Appwrite database, so it works the same way locally
+and on a serverless host like Appwrite Sites — changes show up immediately, no rebuild needed.
 
-This only works when the app is running as a live Node server (locally, or on a host with a
-persistent filesystem like a VPS or a container). Static exports and most serverless
-deployments (like Vercel's default setup) don't persist filesystem writes between requests, so
-on those platforms treat the admin area as a way to draft content locally, then commit the
-resulting markdown files.
+To hide a whole page (e.g. Projects) without deleting anything, go to `/admin/settings` and
+uncheck it under "Page visibility" — the nav link disappears and the page shows a
+"temporarily unavailable" message (or 404s for detail pages) until you re-enable it.
 
-### The direct way, editing markdown files
+### Writing content
 
-Every project and article is a single `.md` file with frontmatter (the `---` block at the
-top) and a markdown body below it. Copy an existing file in `content/projects/` or
-`content/articles/` as a template, the fields are documented by example.
-
-For project pages, structure the body with `##` headings, the sample projects use this order:
-What I was trying to make, Design process, Electronics and components, Build process,
-Problems and failed attempts, What changed between versions, Final result. You don't have to
-keep this exact structure, it's just what the sample content follows.
+Every project and article body is markdown. For project pages, structure the body with `##`
+headings, the sample projects use this order: What I was trying to make, Design process,
+Electronics and components, Build process, Problems and failed attempts, What changed between
+versions, Final result. You don't have to keep this exact structure, it's just what the sample
+content follows.
 
 For images inside article or project body content, use standard markdown `![alt](path)`, or
 for a captioned image use plain HTML directly in the markdown, which is supported:
@@ -82,12 +100,13 @@ syntax highlighting automatically.
 
 ## Replacing the sample content
 
-Everything in `content/projects/` and `content/articles/` is sample content based only on the
-general topics you build around: 3D printing, electronics, PCB design, CAD, programming, and
-robotics. None of it is a real project or a real claim about anything you've built. Replace
-the files with your actual projects and writing whenever you're ready, either by editing the
-markdown directly or through the admin area. The cover images in `public/images/` are simple
-placeholder line drawings, swap them for real photos of your projects.
+The sample content in `content/projects/` and `content/articles/` (imported once via
+`npm run migrate-content`) is based only on the general topics you build around: 3D printing,
+electronics, PCB design, CAD, programming, and robotics. None of it is a real project or a
+real claim about anything you've built. Once it's in Appwrite, edit or delete it through the
+admin area — those `.md` files are no longer read by the app after migration. The cover images
+in `public/images/` are simple placeholder line drawings, swap them for real photos of your
+projects.
 
 ## Changing the look
 
@@ -98,8 +117,9 @@ Tailwind utility class you can change directly in the component files.
 
 ## Deploying
 
-This needs a Node.js server, not a purely static host, because the admin area writes to the
-filesystem and the middleware needs a server runtime for the login cookie check. A small VPS,
-a container host, or any Node-friendly platform works. If you deploy somewhere that can't
-persist filesystem writes, edit content locally and redeploy instead of relying on the live
-admin area.
+This needs a Node.js server runtime (not a purely static export) because of the login
+middleware and the API routes — Appwrite Sites, a VPS, a container host, or any other
+Node-friendly platform all work. Content itself lives in Appwrite, not on disk, so serverless
+and stateless hosts are fine: just make sure the four `APPWRITE_*` env vars (plus
+`ADMIN_PASSWORD`/`ADMIN_SESSION_SECRET`) are set in that platform's environment variable
+settings.

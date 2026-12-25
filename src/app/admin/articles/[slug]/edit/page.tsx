@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { getArticleBySlug } from "@/lib/content";
 import ArticleForm from "@/components/ArticleForm";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditArticlePage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
   return (

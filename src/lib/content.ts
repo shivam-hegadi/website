@@ -1,6 +1,3 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
@@ -9,61 +6,112 @@ import rehypeRaw from "rehype-raw";
 import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
-import type { Article, ArticleFrontmatter, Project, ProjectFrontmatter } from "./types";
+import {
+  ARTICLES_COLLECTION_ID,
+  ID,
+  isAppwriteConfigured,
+  PROJECTS_COLLECTION_ID,
+  getDatabaseId,
+  getDatabases,
+  Query,
+} from "./appwrite";
+import type {
+  Article,
+  ArticleFrontmatter,
+  Project,
+  ProjectFile,
+  ProjectFrontmatter,
+  ProjectLink,
+} from "./types";
 
-const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
-const ARTICLES_DIR = path.join(process.cwd(), "content", "articles");
+const PAGE_SIZE = 100;
 
-function ensureDir(dir: string) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+function toStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map((v) => String(v));
+  return [];
 }
 
-function readSlugFile(dir: string, slug: string): { data: Record<string, unknown>; content: string } | null {
-  const file = path.join(dir, `${slug}.md`);
-  if (!fs.existsSync(file)) return null;
-  const raw = fs.readFileSync(file, "utf8");
-  const { data, content } = matter(raw);
-  return { data, content };
+function projectDocToProject(doc: Record<string, any>): Project {
+  return {
+    title: doc.title,
+    slug: doc.slug,
+    summary: doc.summary,
+    status: doc.status,
+    categories: toStringArray(doc.categories) as Project["categories"],
+    tags: toStringArray(doc.tags),
+    dateStarted: doc.dateStarted,
+    dateUpdated: doc.dateUpdated,
+    cover: doc.cover || "/images/placeholder-project.svg",
+    links: doc.linksJson ? (JSON.parse(doc.linksJson) as ProjectLink[]) : [],
+    files: doc.filesJson ? (JSON.parse(doc.filesJson) as ProjectFile[]) : [],
+    components: toStringArray(doc.components),
+    content: doc.content || "",
+  };
 }
 
-function listSlugs(dir: string): string[] {
-  ensureDir(dir);
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(/\.md$/, ""));
+function articleDocToArticle(doc: Record<string, any>): Article {
+  return {
+    title: doc.title,
+    slug: doc.slug,
+    date: doc.date,
+    category: doc.category,
+    tags: toStringArray(doc.tags),
+    cover: doc.cover || "/images/placeholder-article.svg",
+    excerpt: doc.excerpt || "",
+    relatedProjects: toStringArray(doc.relatedProjects),
+    relatedArticles: toStringArray(doc.relatedArticles),
+    content: doc.content || "",
+  };
 }
 
-export function getAllProjects(): Project[] {
-  const slugs = listSlugs(PROJECTS_DIR);
-  const projects = slugs
-    .map((slug) => getProjectBySlug(slug))
-    .filter((p): p is Project => p !== null);
+// Appwrite returns results a page at a time, so follow the cursor to the end.
+async function listAll(collectionId: string): Promise<Record<string, any>[]> {
+  if (!isAppwriteConfigured()) return [];
+  const databases = getDatabases();
+  const all: Record<string, any>[] = [];
+  let cursor = "";
+  for (;;) {
+    const queries = [Query.limit(PAGE_SIZE)];
+    if (cursor) queries.push(Query.cursorAfter(cursor));
+    const res = await databases.listDocuments(getDatabaseId(), collectionId, queries);
+    all.push(...res.documents);
+    if (res.documents.length < PAGE_SIZE) return all;
+    cursor = res.documents[res.documents.length - 1].$id;
+  }
+}
+
+export async function getAllProjects(): Promise<Project[]> {
+  const projects = (await listAll(PROJECTS_COLLECTION_ID)).map(projectDocToProject);
   return projects.sort(
     (a, b) => new Date(b.dateUpdated).getTime() - new Date(a.dateUpdated).getTime()
   );
 }
 
-export function getProjectBySlug(slug: string): Project | null {
-  const file = readSlugFile(PROJECTS_DIR, slug);
-  if (!file) return null;
-  const data = file.data as ProjectFrontmatter;
-  return { ...data, slug: data.slug || slug, content: file.content };
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  if (!isAppwriteConfigured()) return null;
+  const databases = getDatabases();
+  const res = await databases.listDocuments(getDatabaseId(), PROJECTS_COLLECTION_ID, [
+    Query.equal("slug", slug),
+    Query.limit(1),
+  ]);
+  if (res.documents.length === 0) return null;
+  return projectDocToProject(res.documents[0]);
 }
 
-export function getAllArticles(): Article[] {
-  const slugs = listSlugs(ARTICLES_DIR);
-  const articles = slugs
-    .map((slug) => getArticleBySlug(slug))
-    .filter((a): a is Article => a !== null);
+export async function getAllArticles(): Promise<Article[]> {
+  const articles = (await listAll(ARTICLES_COLLECTION_ID)).map(articleDocToArticle);
   return articles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
-export function getArticleBySlug(slug: string): Article | null {
-  const file = readSlugFile(ARTICLES_DIR, slug);
-  if (!file) return null;
-  const data = file.data as ArticleFrontmatter;
-  return { ...data, slug: data.slug || slug, content: file.content };
+export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  if (!isAppwriteConfigured()) return null;
+  const databases = getDatabases();
+  const res = await databases.listDocuments(getDatabaseId(), ARTICLES_COLLECTION_ID, [
+    Query.equal("slug", slug),
+    Query.limit(1),
+  ]);
+  if (res.documents.length === 0) return null;
+  return articleDocToArticle(res.documents[0]);
 }
 
 export async function renderMarkdown(markdown: string): Promise<string> {
@@ -79,62 +127,91 @@ export async function renderMarkdown(markdown: string): Promise<string> {
   return String(result);
 }
 
-function frontmatterToYaml(data: Record<string, unknown>): string {
-  const lines: string[] = [];
-  for (const [key, value] of Object.entries(data)) {
-    if (Array.isArray(value)) {
-      if (value.length === 0) {
-        lines.push(`${key}: []`);
-        continue;
-      }
-      if (typeof value[0] === "object") {
-        lines.push(`${key}:`);
-        for (const item of value) {
-          const entries = Object.entries(item as Record<string, unknown>);
-          lines.push(`  - ${entries[0][0]}: ${yamlScalar(entries[0][1])}`);
-          for (const [k, v] of entries.slice(1)) {
-            lines.push(`    ${k}: ${yamlScalar(v)}`);
-          }
-        }
-      } else {
-        lines.push(`${key}: [${value.map((v) => yamlScalar(v)).join(", ")}]`);
-      }
-    } else {
-      lines.push(`${key}: ${yamlScalar(value)}`);
-    }
+async function findDocumentIdBySlug(
+  collectionId: string,
+  slug: string
+): Promise<string | null> {
+  const databases = getDatabases();
+  const res = await databases.listDocuments(getDatabaseId(), collectionId, [
+    Query.equal("slug", slug),
+    Query.limit(1),
+  ]);
+  return res.documents.length > 0 ? res.documents[0].$id : null;
+}
+
+export async function saveProject(data: ProjectFrontmatter, content: string): Promise<void> {
+  const databases = getDatabases();
+  const payload = {
+    title: data.title,
+    slug: data.slug,
+    summary: data.summary,
+    status: data.status,
+    categories: data.categories,
+    tags: data.tags,
+    dateStarted: data.dateStarted,
+    dateUpdated: data.dateUpdated,
+    cover: data.cover,
+    linksJson: JSON.stringify(data.links || []),
+    filesJson: JSON.stringify(data.files || []),
+    components: data.components || [],
+    content: content.trim(),
+  };
+
+  const existingId = await findDocumentIdBySlug(PROJECTS_COLLECTION_ID, data.slug);
+  if (existingId) {
+    await databases.updateDocument(getDatabaseId(), PROJECTS_COLLECTION_ID, existingId, payload);
+  } else {
+    await databases.createDocument(
+      getDatabaseId(),
+      PROJECTS_COLLECTION_ID,
+      ID.unique(),
+      payload
+    );
   }
-  return lines.join("\n");
 }
 
-function yamlScalar(value: unknown): string {
-  if (typeof value === "string") {
-    return `"${value.replace(/"/g, '\\"')}"`;
+export async function saveArticle(data: ArticleFrontmatter, content: string): Promise<void> {
+  const databases = getDatabases();
+  const payload = {
+    title: data.title,
+    slug: data.slug,
+    date: data.date,
+    category: data.category,
+    tags: data.tags,
+    cover: data.cover,
+    excerpt: data.excerpt,
+    relatedProjects: data.relatedProjects || [],
+    relatedArticles: data.relatedArticles || [],
+    content: content.trim(),
+  };
+
+  const existingId = await findDocumentIdBySlug(ARTICLES_COLLECTION_ID, data.slug);
+  if (existingId) {
+    await databases.updateDocument(getDatabaseId(), ARTICLES_COLLECTION_ID, existingId, payload);
+  } else {
+    await databases.createDocument(
+      getDatabaseId(),
+      ARTICLES_COLLECTION_ID,
+      ID.unique(),
+      payload
+    );
   }
-  return String(value);
 }
 
-export function writeProjectFile(data: ProjectFrontmatter, content: string) {
-  ensureDir(PROJECTS_DIR);
-  const yaml = frontmatterToYaml(data as unknown as Record<string, unknown>);
-  const file = `---\n${yaml}\n---\n\n${content.trim()}\n`;
-  fs.writeFileSync(path.join(PROJECTS_DIR, `${data.slug}.md`), file, "utf8");
+export async function deleteProject(slug: string): Promise<void> {
+  const databases = getDatabases();
+  const existingId = await findDocumentIdBySlug(PROJECTS_COLLECTION_ID, slug);
+  if (existingId) {
+    await databases.deleteDocument(getDatabaseId(), PROJECTS_COLLECTION_ID, existingId);
+  }
 }
 
-export function writeArticleFile(data: ArticleFrontmatter, content: string) {
-  ensureDir(ARTICLES_DIR);
-  const yaml = frontmatterToYaml(data as unknown as Record<string, unknown>);
-  const file = `---\n${yaml}\n---\n\n${content.trim()}\n`;
-  fs.writeFileSync(path.join(ARTICLES_DIR, `${data.slug}.md`), file, "utf8");
-}
-
-export function deleteProjectFile(slug: string) {
-  const file = path.join(PROJECTS_DIR, `${slug}.md`);
-  if (fs.existsSync(file)) fs.unlinkSync(file);
-}
-
-export function deleteArticleFile(slug: string) {
-  const file = path.join(ARTICLES_DIR, `${slug}.md`);
-  if (fs.existsSync(file)) fs.unlinkSync(file);
+export async function deleteArticle(slug: string): Promise<void> {
+  const databases = getDatabases();
+  const existingId = await findDocumentIdBySlug(ARTICLES_COLLECTION_ID, slug);
+  if (existingId) {
+    await databases.deleteDocument(getDatabaseId(), ARTICLES_COLLECTION_ID, existingId);
+  }
 }
 
 export function slugify(input: string): string {

@@ -136,7 +136,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">title</label>
+        <label className="font-sans text-xs text-inklight block mb-1">title</label>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -146,7 +146,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           slug {isEdit && "(locked after creation)"}
         </label>
         <input
@@ -159,7 +159,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">summary</label>
+        <label className="font-sans text-xs text-inklight block mb-1">summary</label>
         <textarea
           value={summary}
           onChange={(e) => setSummary(e.target.value)}
@@ -170,7 +170,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
 
       <div className="grid sm:grid-cols-3 gap-4">
         <div>
-          <label className="font-mono text-xs text-inklight block mb-1">status</label>
+          <label className="font-sans text-xs text-inklight block mb-1">status</label>
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as ProjectStatus)}
@@ -184,7 +184,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           </select>
         </div>
         <div>
-          <label className="font-mono text-xs text-inklight block mb-1">date started</label>
+          <label className="font-sans text-xs text-inklight block mb-1">date started</label>
           <input
             type="date"
             value={dateStarted}
@@ -193,7 +193,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
           />
         </div>
         <div>
-          <label className="font-mono text-xs text-inklight block mb-1">date updated</label>
+          <label className="font-sans text-xs text-inklight block mb-1">date updated</label>
           <input
             type="date"
             value={dateUpdated}
@@ -204,14 +204,14 @@ export default function ProjectForm({ project }: { project?: Project }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">categories</label>
+        <label className="font-sans text-xs text-inklight block mb-1">categories</label>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
               type="button"
               key={c}
               onClick={() => toggleCategory(c)}
-              className={`font-mono text-xs px-2 py-1 border rounded-sm transition-colors ${
+              className={`font-sans text-xs px-2 py-1 border rounded-sm transition-colors ${
                 categories.includes(c)
                   ? "border-accent text-accent"
                   : "border-line text-inklight hover:border-ink"
@@ -224,7 +224,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           tags (comma separated)
         </label>
         <input
@@ -235,7 +235,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           cover image path (put the file in /public/images)
         </label>
         <input
@@ -246,19 +246,19 @@ export default function ProjectForm({ project }: { project?: Project }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           components, one per line
         </label>
         <textarea
           value={components}
           onChange={(e) => setComponents(e.target.value)}
           rows={4}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans"
         />
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           links, one per line as: label | url
         </label>
         <textarea
@@ -266,12 +266,12 @@ export default function ProjectForm({ project }: { project?: Project }) {
           onChange={(e) => setLinksText(e.target.value)}
           rows={3}
           placeholder="GitHub | https://github.com/..."
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans"
         />
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           files, one per line as: name | url | note
         </label>
         <textarea
@@ -279,19 +279,19 @@ export default function ProjectForm({ project }: { project?: Project }) {
           onChange={(e) => setFilesText(e.target.value)}
           rows={3}
           placeholder="Enclosure STL | /files/enclosure.stl | fits M3 heat-set inserts"
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans"
         />
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           content (markdown, use ## headings for sections)
         </label>
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={20}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono leading-relaxed"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans leading-relaxed"
         />
       </div>
 
@@ -301,7 +301,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
         <button
           type="submit"
           disabled={saving}
-          className="border border-ink px-4 py-2 rounded-sm font-mono text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
+          className="border border-ink px-4 py-2 rounded-sm font-sans text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
         >
           {saving ? "saving..." : isEdit ? "save changes" : "create project"}
         </button>

@@ -3,33 +3,37 @@ import Container from "@/components/Container";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllArticles, getAllProjects, getProjectBySlug } from "@/lib/content";
+import { getAllArticles, getProjectBySlug } from "@/lib/content";
+import { getSettings } from "@/lib/settings";
 import MarkdownContent from "@/components/MarkdownContent";
 import StatusBadge from "@/components/StatusBadge";
 import ArticleCard from "@/components/ArticleCard";
 import { formatDate } from "@/lib/format";
 
-export function generateStaticParams() {
-  return getAllProjects().map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  if (!(await getSettings()).showProjects) return {};
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
   if (!project) return {};
   return { title: project.title, description: project.summary };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const settings = await getSettings();
+  if (!settings.showProjects) notFound();
+
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
-  const relatedArticles = getAllArticles().filter((a) =>
+  const allArticles = settings.showBlog ? await getAllArticles() : [];
+  const relatedArticles = allArticles.filter((a) =>
     (a.relatedProjects || []).includes(project.slug)
   );
 

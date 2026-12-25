@@ -5,9 +5,11 @@ import LogoutButton from "@/components/LogoutButton";
 import AdminEntityList from "@/components/AdminEntityList";
 import { formatDate } from "@/lib/format";
 
-export default function AdminDashboard() {
-  const projects = getAllProjects();
-  const articles = getAllArticles();
+export const dynamic = "force-dynamic";
+
+export default async function AdminDashboard() {
+  const projects = await getAllProjects();
+  const articles = await getAllArticles();
 
   return (
     <Container wide>
@@ -16,10 +18,18 @@ export default function AdminDashboard() {
         <div>
           <h1 className="text-2xl font-bold">Admin</h1>
           <p className="text-inklight text-sm mt-1">
-            Edits write directly to markdown files in <code>content/</code>.
+            Edits are stored in your Appwrite database.
           </p>
         </div>
-        <LogoutButton />
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin/settings"
+            className="font-sans text-xs border border-line px-3 py-1.5 rounded-sm hover:border-ink transition-colors"
+          >
+            settings
+          </Link>
+          <LogoutButton />
+        </div>
       </div>
 
       <section className="mb-12">
@@ -27,7 +37,7 @@ export default function AdminDashboard() {
           <h2 className="text-lg font-bold">Projects</h2>
           <Link
             href="/admin/projects/new"
-            className="font-mono text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
+            className="font-sans text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
           >
             + new project
           </Link>
@@ -49,7 +59,7 @@ export default function AdminDashboard() {
           <h2 className="text-lg font-bold">Articles</h2>
           <Link
             href="/admin/articles/new"
-            className="font-mono text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
+            className="font-sans text-xs border border-ink px-3 py-1.5 rounded-sm hover:bg-ink hover:text-paper transition-colors"
           >
             + new article
           </Link>

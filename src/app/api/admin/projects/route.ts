@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
-import { getAllProjects, getProjectBySlug, slugify, writeProjectFile } from "@/lib/content";
+import { getAllProjects, getProjectBySlug, saveProject, slugify } from "@/lib/content";
 import type { ProjectFrontmatter } from "@/lib/types";
 
 export async function GET() {
-  return NextResponse.json({ projects: getAllProjects() });
+  return NextResponse.json({ projects: await getAllProjects() });
 }
 
 export async function POST(request: NextRequest) {
@@ -13,7 +12,7 @@ export async function POST(request: NextRequest) {
   if (!slug) {
     return NextResponse.json({ error: "Title or slug is required." }, { status: 400 });
   }
-  if (getProjectBySlug(slug)) {
+  if (await getProjectBySlug(slug)) {
     return NextResponse.json({ error: "A project with that slug already exists." }, { status: 409 });
   }
 
@@ -33,8 +32,6 @@ export async function POST(request: NextRequest) {
     components: body.components || [],
   };
 
-  writeProjectFile(data, body.content || "");
-  revalidatePath("/projects");
-  revalidatePath(`/projects/${slug}`);
+  await saveProject(data, body.content || "");
   return NextResponse.json({ ok: true, slug });
 }

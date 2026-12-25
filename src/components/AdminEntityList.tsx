@@ -38,7 +38,7 @@ export default function AdminEntityList({
   }
 
   if (items.length === 0) {
-    return <p className="text-sm text-inklight font-mono py-4">No {kind}s yet.</p>;
+    return <p className="text-sm text-inklight font-sans py-4">No {kind}s yet.</p>;
   }
 
   return (
@@ -47,9 +47,9 @@ export default function AdminEntityList({
         <li key={item.slug} className="flex items-center justify-between gap-3 px-4 py-3">
           <div>
             <p className="font-medium text-ink">{item.title}</p>
-            <p className="font-mono text-xs text-inklight">{item.meta}</p>
+            <p className="font-sans text-xs text-inklight">{item.meta}</p>
           </div>
-          <div className="flex gap-2 font-mono text-xs shrink-0">
+          <div className="flex gap-2 font-sans text-xs shrink-0">
             <Link
               href={`${editBase}/${item.slug}/edit`}
               className="border border-line px-2 py-1 rounded-sm hover:border-ink transition-colors"

@@ -79,7 +79,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">title</label>
+        <label className="font-sans text-xs text-inklight block mb-1">title</label>
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -89,7 +89,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           slug {isEdit && "(locked after creation)"}
         </label>
         <input
@@ -103,7 +103,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="font-mono text-xs text-inklight block mb-1">date</label>
+          <label className="font-sans text-xs text-inklight block mb-1">date</label>
           <input
             type="date"
             value={date}
@@ -112,7 +112,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
           />
         </div>
         <div>
-          <label className="font-mono text-xs text-inklight block mb-1">category</label>
+          <label className="font-sans text-xs text-inklight block mb-1">category</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as ProjectCategory | "Notes")}
@@ -128,7 +128,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">excerpt</label>
+        <label className="font-sans text-xs text-inklight block mb-1">excerpt</label>
         <textarea
           value={excerpt}
           onChange={(e) => setExcerpt(e.target.value)}
@@ -138,7 +138,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           tags (comma separated)
         </label>
         <input
@@ -149,7 +149,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           cover image path (put the file in /public/images)
         </label>
         <input
@@ -161,36 +161,36 @@ export default function ArticleForm({ article }: { article?: Article }) {
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="font-mono text-xs text-inklight block mb-1">
+          <label className="font-sans text-xs text-inklight block mb-1">
             related project slugs (comma separated)
           </label>
           <input
             value={relatedProjects}
             onChange={(e) => setRelatedProjects(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans"
           />
         </div>
         <div>
-          <label className="font-mono text-xs text-inklight block mb-1">
+          <label className="font-sans text-xs text-inklight block mb-1">
             related article slugs (comma separated)
           </label>
           <input
             value={relatedArticles}
             onChange={(e) => setRelatedArticles(e.target.value)}
-            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono"
+            className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans"
           />
         </div>
       </div>
 
       <div>
-        <label className="font-mono text-xs text-inklight block mb-1">
+        <label className="font-sans text-xs text-inklight block mb-1">
           content (markdown, use ## headings, ```lang for code blocks)
         </label>
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={22}
-          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-mono leading-relaxed"
+          className="w-full border border-line bg-paper px-3 py-2 text-sm rounded-sm focus:outline-none focus:border-accent font-sans leading-relaxed"
         />
       </div>
 
@@ -200,7 +200,7 @@ export default function ArticleForm({ article }: { article?: Article }) {
         <button
           type="submit"
           disabled={saving}
-          className="border border-ink px-4 py-2 rounded-sm font-mono text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
+          className="border border-ink px-4 py-2 rounded-sm font-sans text-sm hover:bg-ink hover:text-paper transition-colors disabled:opacity-50"
         >
           {saving ? "saving..." : isEdit ? "save changes" : "create article"}
         </button>

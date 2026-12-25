@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
-import { getAllArticles, getArticleBySlug, slugify, writeArticleFile } from "@/lib/content";
+import { getAllArticles, getArticleBySlug, saveArticle, slugify } from "@/lib/content";
 import type { ArticleFrontmatter } from "@/lib/types";
 
 export async function GET() {
-  return NextResponse.json({ articles: getAllArticles() });
+  return NextResponse.json({ articles: await getAllArticles() });
 }
 
 export async function POST(request: NextRequest) {
@@ -13,7 +12,7 @@ export async function POST(request: NextRequest) {
   if (!slug) {
     return NextResponse.json({ error: "Title or slug is required." }, { status: 400 });
   }
-  if (getArticleBySlug(slug)) {
+  if (await getArticleBySlug(slug)) {
     return NextResponse.json({ error: "An article with that slug already exists." }, { status: 409 });
   }
 
@@ -30,8 +29,6 @@ export async function POST(request: NextRequest) {
     relatedArticles: body.relatedArticles || [],
   };
 
-  writeArticleFile(data, body.content || "");
-  revalidatePath("/blog");
-  revalidatePath(`/blog/${slug}`);
+  await saveArticle(data, body.content || "");
   return NextResponse.json({ ok: true, slug });
 }
